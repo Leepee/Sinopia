@@ -122,7 +122,7 @@ class gradingform_sinopia_renderer extends plugin_renderer_base {
                 'weight' => $criterion['weight'] === null ? '' : format_float($criterion['weight'], -1, false),
                 'weighttext' => $criterion['weight'] === null ? '' : format_float($criterion['weight'], -1) . '%',
                 'cells' => $cells,
-                'bandname' => $prefix . '[bandid]',
+                'radioname' => $prefix . '[bandid]',
                 'markname' => $prefix . '[mark]',
                 'markid' => $uniqid . '-mark-' . $id,
                 'markvalue' => $rawmark,
@@ -140,7 +140,6 @@ class gradingform_sinopia_renderer extends plugin_renderer_base {
             ? trim((string) $value['overridemark']) : '';
         $override = !empty($options['enableoverride']) ? gradingform_sinopia_instance::parse_mark($overridevalue) : null;
         $final = calculator::final_mark($calculated, $override);
-        $feedback = isset($value['feedback']) && is_scalar($value['feedback']) ? (string) $value['feedback'] : '';
 
         return [
             'uniqid' => $uniqid,
@@ -164,12 +163,6 @@ class gradingform_sinopia_renderer extends plugin_renderer_base {
             'hasoverride' => $override !== null,
             'finalmark' => $final === null ? '-' : $final,
             'showtotals' => $editable || ($hasvalues && $showmarks),
-            'feedbackname' => $name . '[feedback]',
-            'feedbackid' => $uniqid . '-feedback',
-            'feedback' => $feedback,
-            'feedbackhtml' => $this->text($feedback),
-            'hasfeedback' => trim($feedback) !== '',
-            'showfeedback' => $editable || ($hasvalues && trim($feedback) !== ''),
         ];
     }
 

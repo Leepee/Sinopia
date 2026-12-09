@@ -214,7 +214,6 @@ body.limitedwidth:has(.gradingform_sinopia) #page.drawers .main-inner {
     width: 6.5rem;
 }
 
-.gradingform_sinopia .sinopia-feedback-text,
 .gradingform_sinopia .sinopia-remark-text {
     white-space: normal;
 }

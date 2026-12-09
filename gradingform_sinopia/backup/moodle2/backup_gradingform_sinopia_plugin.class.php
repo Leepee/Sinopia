@@ -76,8 +76,7 @@ class backup_gradingform_sinopia_plugin extends backup_gradingform_plugin {
         $fills = new backup_nested_element('sinopia_fills');
         $fill = new backup_nested_element('sinopia_fill', ['id'], ['criterionid', 'bandid', 'mark', 'remark', 'remarkformat']);
         $overalls = new backup_nested_element('sinopia_overalls');
-        $overall = new backup_nested_element('sinopia_overall', ['id'], [
-            'feedback', 'feedbackformat', 'calculatedmark', 'overridemark']);
+        $overall = new backup_nested_element('sinopia_overall', ['id'], ['calculatedmark', 'overridemark']);
 
         $wrapper->add_child($fills);
         $fills->add_child($fill);

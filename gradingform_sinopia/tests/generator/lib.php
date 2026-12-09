@@ -70,7 +70,7 @@ class gradingform_sinopia_generator extends component_generator_base {
      *
      * @param gradingform_sinopia_controller $controller
      * @param array $marks list of marks
-     * @param array $extra extra values, such as overridemark or feedback
+     * @param array $extra extra values, such as overridemark
      * @return array
      */
     public function marks_value(gradingform_sinopia_controller $controller, array $marks, array $extra = []): array {

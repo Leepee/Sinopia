@@ -134,13 +134,12 @@ final class grading_test extends \advanced_testcase {
         $this->generator->create_rubric($this->context);
         $controller = $this->controller();
         $instance = $controller->create_instance($this->teacher->id, 1);
-        $value = $this->generator->marks_value($controller, [65, 72, 58, 81], ['feedback' => 'Well done']);
+        $value = $this->generator->marks_value($controller, [65, 72, 58, 81]);
         $this->assertTrue($instance->validate_grading_element($value));
         // The average of 65, 72, 58 and 81 is 69.
         $this->assertEquals(69, $instance->submit_and_get_grade($value, 1));
 
         $filling = $instance->get_filling(true);
-        $this->assertSame('Well done', $filling['overall']['feedback']);
         $this->assertEquals(69, $filling['overall']['calculatedmark']);
         $bands = array_column($controller->get_rubric_data()['bands'], 'id');
         $criteria = array_column($controller->get_rubric_data()['criteria'], 'id');
@@ -220,7 +219,7 @@ final class grading_test extends \advanced_testcase {
         $this->generator->create_rubric($this->context);
         $controller = $this->controller();
         $instance = $controller->create_instance($this->teacher->id, 1);
-        $value = ['criteria' => [], 'feedback' => '', 'overridemark' => ''];
+        $value = ['criteria' => [], 'overridemark' => ''];
         $this->assertTrue($instance->is_empty_form($value));
         $this->assertEquals(-1, $instance->submit_and_get_grade($value, 1));
     }
@@ -262,7 +261,7 @@ final class grading_test extends \advanced_testcase {
         $instance->submit_and_get_grade($this->generator->marks_value(
             $controller,
             [65, 72, 58, 81],
-            ['feedback' => 'Overall']
+            ['overridemark' => '71']
         ), 1);
         $copyid = $instance->copy($this->teacher->id, 1);
         $copy = $controller->get_or_create_instance($copyid, $this->teacher->id, 1);
@@ -311,11 +310,10 @@ final class grading_test extends \advanced_testcase {
         $this->generator->create_rubric($this->context, $data);
         $controller = $this->controller();
         $instance = $controller->create_instance($this->teacher->id, 1);
-        $instance->submit_and_get_grade($this->generator->marks_value(
-            $controller,
-            [65, 72, 58, 81],
-            ['feedback' => '<script>x</script>Nice']
-        ), 1);
+        $marks = $this->generator->marks_value($controller, [65, 72, 58, 81]);
+        $firstid = array_key_first($marks['criteria']);
+        $marks['criteria'][$firstid]['remark'] = '<script>x</script>Nice';
+        $instance->submit_and_get_grade($marks, 1);
         $PAGE->set_url('/');
         $PAGE->set_context($this->context);
         $renderer = $controller->get_renderer($PAGE);
@@ -328,6 +326,9 @@ final class grading_test extends \advanced_testcase {
 
         $eval = $renderer->display_rubric($rubricdata, \gradingform_sinopia_controller::DISPLAY_EVAL, 'advancedgrading', $value);
         $this->assertStringContainsString('name="advancedgrading[criteria]', $eval);
+        // Each criterion's bands form their own radio group, so choosing a band clears the others in that row only.
+        $this->assertStringContainsString('name="advancedgrading[criteria][' . $firstid . '][bandid]"', $eval);
+        $this->assertStringNotContainsString('overallfeedback', $eval);
         $this->assertStringContainsString('sinopia-selected', $eval);
         $this->assertStringNotContainsString('<script>', $eval);
 

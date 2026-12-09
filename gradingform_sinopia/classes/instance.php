@@ -102,7 +102,7 @@ class gradingform_sinopia_instance extends gradingform_instance {
      */
     public function get_filling_as_value(): array {
         $filling = $this->get_filling();
-        $value = ['criteria' => [], 'feedback' => '', 'overridemark' => ''];
+        $value = ['criteria' => [], 'overridemark' => ''];
         foreach ($filling['criteria'] as $criterionid => $record) {
             $value['criteria'][$criterionid] = [
                 'bandid' => $record['bandid'],
@@ -111,7 +111,6 @@ class gradingform_sinopia_instance extends gradingform_instance {
             ];
         }
         if ($filling['overall']) {
-            $value['feedback'] = (string) $filling['overall']['feedback'];
             $value['overridemark'] = $filling['overall']['overridemark'] === null ? ''
                 : format_float($filling['overall']['overridemark'], -1, false);
         }
@@ -131,8 +130,7 @@ class gradingform_sinopia_instance extends gradingform_instance {
                 return false;
             }
         }
-        return trim((string) ($elementvalue['feedback'] ?? '')) === ''
-            && trim((string) ($elementvalue['overridemark'] ?? '')) === '';
+        return trim((string) ($elementvalue['overridemark'] ?? '')) === '';
     }
 
     /**
@@ -244,8 +242,6 @@ class gradingform_sinopia_instance extends gradingform_instance {
         $override = $options['enableoverride'] ? self::parse_mark($data['overridemark'] ?? null) : null;
         $overall = [
             'instanceid' => $this->get_id(),
-            'feedback' => self::clean_comment($data['feedback'] ?? ''),
-            'feedbackformat' => FORMAT_PLAIN,
             'calculatedmark' => calculator::calculated_mark($criteria, $marks, (bool) $options['useweighting']),
             'overridemark' => $override,
         ];

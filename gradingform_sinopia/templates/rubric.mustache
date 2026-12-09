@@ -19,7 +19,7 @@
 
     A Sinopia rubric in preview, marking, review or student view.
 
-    Fields marked as HTML (description, outcomes, descriptor, remarkhtml, feedbackhtml) are already escaped.
+    Fields marked as HTML (description, outcomes, descriptor, remarkhtml) are already escaped.
 
     Example context (json):
     {
@@ -27,7 +27,7 @@
         "showmarkcolumn": false, "showremarks": false, "colspan": 4,
         "bands": [{"id": 1, "name": "6", "classification": "Merit", "summary": "Competent, good", "range": "60–69"}],
         "criteria": [{"id": 1, "number": 1, "title": "Knowledge", "description": "Evidence of...", "hasdescription": true,
-            "outcomes": "MLO1", "weighttext": "100%",
+            "outcomes": "MLO1", "weighttext": "100%", "radioname": "advancedgrading[criteria][1][bandid]",
             "cells": [{"bandid": 1, "bandname": "6", "inputid": "x", "descriptor": "Competent attempt", "selected": false}]}]
     }
 }}
@@ -75,7 +75,7 @@
                     <td class="sinopia-cell{{#selected}} sinopia-selected{{/selected}}" data-bandid="{{bandid}}"
                         data-min="{{minmark}}" data-max="{{maxmark}}" data-default="{{defaultmark}}">
                         {{#editable}}
-                        <input type="radio" class="sinopia-band-radio" id="{{inputid}}" name="{{bandname}}" value="{{bandid}}"
+                        <input type="radio" class="sinopia-band-radio" id="{{inputid}}" name="{{radioname}}" value="{{bandid}}"
                             {{#selected}}checked{{/selected}}>
                         <label for="{{inputid}}" class="sinopia-cell-label">
                             <span class="sr-only visually-hidden">{{title}}: {{bandname}}. </span>{{{descriptor}}}
@@ -162,17 +162,4 @@
         </div>
     </div>
     {{/showtotals}}
-    {{#showfeedback}}
-    <div class="sinopia-feedback mt-3">
-        {{#editable}}
-        <label for="{{feedbackid}}" class="sinopia-total-label">{{#str}} overallfeedback, gradingform_sinopia {{/str}}</label>
-        <textarea class="form-control sinopia-feedback-input" id="{{feedbackid}}" name="{{feedbackname}}" rows="4">{{feedback}}</textarea>
-        {{/editable}}
-        {{^editable}}
-        <span class="sinopia-total-label">{{#str}} overallfeedback, gradingform_sinopia {{/str}}</span>
-        <div class="sinopia-feedback-text">{{{feedbackhtml}}}</div>
-        {{#frozen}}<input type="hidden" name="{{feedbackname}}" value="{{feedback}}">{{/frozen}}
-        {{/editable}}
-    </div>
-    {{/showfeedback}}
 </div>

@@ -50,12 +50,13 @@ final class privacy_provider_test extends \core_privacy\tests\provider_testcase 
         $controller = $generator->create_rubric($context);
         $controller->set_grade_range(make_grades_menu(100), true);
         $instance = $controller->create_instance($teacher->id, 1);
-        $instance->submit_and_get_grade($generator->marks_value($controller, [65, 72, 58, 81], ['feedback' => 'Overall']), 1);
+        $instance->submit_and_get_grade($generator->marks_value($controller, [65, 72, 58, 81], ['overridemark' => '71']), 1);
 
         provider::export_gradingform_instance_data($context, $instance->get_id(), ['Test']);
         $data = writer::with_context($context)->get_data(['Test', get_string('rubric', 'gradingform_sinopia'),
             $instance->get_id()]);
-        $this->assertSame('Overall', $data->overallfeedback);
+        $this->assertEquals(71, $data->overridemark);
+        $this->assertEquals(69, $data->calculatedmark);
         $this->assertCount(4, $data->criteria);
         $this->assertSame('Knowledge and understanding', $data->criteria[0]->criterion);
         $this->assertEquals(65, $data->criteria[0]->mark);

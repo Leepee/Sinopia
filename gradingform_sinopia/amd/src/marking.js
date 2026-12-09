@@ -119,6 +119,24 @@ const recalculate = (root) => {
 };
 
 /**
+ * Clears a criterion's band and mark.
+ *
+ * @param {HTMLElement} root
+ * @param {HTMLInputElement} radio the chosen band
+ */
+const clearBand = (root, radio) => {
+    const criterion = radio.closest('.sinopia-criterion');
+    radio.checked = false;
+    const input = criterion.querySelector('.sinopia-mark-input');
+    if (input) {
+        input.value = '';
+        input.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+    refreshSelection(criterion);
+    recalculate(root);
+};
+
+/**
  * Sets up a rubric for marking.
  *
  * @param {String} selector CSS selector of the rubric root
@@ -161,16 +179,31 @@ export const init = (selector) => {
         }
     });
 
-    // Clicking anywhere in a cell chooses it, not only on the text.
+    // Clicking anywhere in a cell chooses its band. Clicking the chosen band again clears it.
     root.addEventListener('click', (e) => {
         const cell = e.target.closest('.sinopia-cell');
-        if (!cell || e.target.closest('label, input, a')) {
+        const radio = cell ? cell.querySelector('.sinopia-band-radio') : null;
+        if (!radio || e.target === radio || e.target.closest('a')) {
+            // A click on the radio itself (from the keyboard) is left to the browser.
             return;
         }
-        const radio = cell.querySelector('.sinopia-band-radio');
-        if (radio && !radio.checked) {
+        // Handle the label and the radio here too, because a radio cannot be unchecked natively.
+        e.preventDefault();
+        radio.focus({preventScroll: true});
+        if (radio.checked) {
+            clearBand(root, radio);
+        } else {
             radio.checked = true;
             radio.dispatchEvent(new Event('change', {bubbles: true}));
+        }
+    });
+
+    // Space on a chosen band clears it, matching a click.
+    root.addEventListener('keydown', (e) => {
+        const radio = e.target;
+        if (e.key === ' ' && radio.classList.contains('sinopia-band-radio') && radio.checked) {
+            e.preventDefault();
+            clearBand(root, radio);
         }
     });
 
