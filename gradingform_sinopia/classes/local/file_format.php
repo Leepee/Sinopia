@@ -129,6 +129,7 @@ class file_format {
      * @return array
      */
     public static function read_xlsx(string $path): array {
+        self::load_spreadsheet_library();
         try {
             $reader = new \PhpOffice\PhpSpreadsheet\Reader\Xlsx();
             $reader->setReadDataOnly(true);
@@ -374,6 +375,7 @@ class file_format {
      * @return string path of the file
      */
     public static function to_xlsx_file(array $data, string $name): string {
+        self::load_spreadsheet_library();
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setTitle('rubric');
@@ -415,6 +417,18 @@ class file_format {
         $writer->save($path);
         $spreadsheet->disconnectWorksheets();
         return $path;
+    }
+
+    /**
+     * Make PhpSpreadsheet available.
+     *
+     * Moodle 4.5 and later autoload it. Moodle 4.4 ships it with its own Composer autoloader.
+     */
+    protected static function load_spreadsheet_library(): void {
+        global $CFG;
+        if (!class_exists(Spreadsheet::class)) {
+            require_once($CFG->libdir . '/phpspreadsheet/vendor/autoload.php');
+        }
     }
 
     /**
