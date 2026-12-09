@@ -327,3 +327,25 @@ body.sinopia-body-fullscreen#page-mod-assign-grader [data-region="grade-actions-
         position: static;
     }
 }
+
+/*
+ * Assignment grader: give a Sinopia rubric half the screen instead of 30%.
+ * Moodle 5.0+ uses a variable that markers can still change by dragging the divider.
+ */
+:root:has(body.path-mod-assign [data-region="grade-panel"] .gradingform_sinopia) {
+    --mod-assign-panel-split: 50%;
+}
+
+/* Moodle 4.4 and 4.5 have no divider, so set the panel positions directly. */
+@media (min-width: 768px) {
+    body.path-mod-assign:has([data-region="grade-panel"] .gradingform_sinopia):not(:has([data-region="resizer"]))
+    [data-region="review-panel"]:not(.collapsed):not(.grade-panel-collapsed) {
+        right: 50%;
+    }
+
+    body.path-mod-assign:has([data-region="grade-panel"] .gradingform_sinopia):not(:has([data-region="resizer"]))
+    [data-region="review-panel"]:not(.collapsed) + [data-region="grade-panel"]:not(.collapsed):not(.fullwidth) {
+        left: 50%;
+        width: 50%;
+    }
+}
