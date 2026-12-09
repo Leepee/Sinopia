@@ -35,8 +35,6 @@ require_once($CFG->dirroot . '/grade/grading/form/sinopia/lib.php');
  * @covers     \gradingform_sinopia_controller
  * @covers     \gradingform_sinopia_instance
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\gradingform_sinopia_controller::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\gradingform_sinopia_instance::class)]
 final class grading_test extends \advanced_testcase {
     /** @var \stdClass */
     protected $course;

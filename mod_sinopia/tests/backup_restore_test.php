@@ -29,6 +29,10 @@ require_once($CFG->dirroot . '/grade/grading/lib.php');
  * @package    mod_sinopia
  * @copyright  2026 Lee
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \backup_sinopia_activity_task
+ * @covers     \restore_sinopia_activity_task
+ * @covers     \backup_gradingform_sinopia_plugin
+ * @covers     \restore_gradingform_sinopia_plugin
  */
 final class backup_restore_test extends \advanced_testcase {
     /**

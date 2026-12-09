@@ -27,8 +27,6 @@ use mod_sinopia\local\api;
  * @covers     \mod_sinopia\local\api
  * @covers     \mod_sinopia\external\view_rubric
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_sinopia\local\api::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_sinopia\external\view_rubric::class)]
 final class api_test extends \advanced_testcase {
     /** @var \stdClass */
     protected $course;

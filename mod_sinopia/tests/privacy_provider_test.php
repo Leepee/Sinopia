@@ -30,7 +30,6 @@ use mod_sinopia\privacy\provider;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \mod_sinopia\privacy\provider
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_sinopia\privacy\provider::class)]
 final class privacy_provider_test extends \core_privacy\tests\provider_testcase {
     /**
      * View records are found, exported and deleted.

@@ -7,6 +7,7 @@ body.gradingform-sinopia-fullwidth .header-maxwidth,
 body.gradingform-sinopia-fullwidth .secondary-navigation .navigation .nav-tabs,
 body.gradingform-sinopia-fullwidth #page.drawers .footer-popover,
 body.limitedwidth:has(.gradingform_sinopia) #page.drawers .main-inner {
+    /* stylelint-disable-next-line declaration-no-important -- must beat theme width limits. */
     max-width: none !important;
 }
 
@@ -186,7 +187,13 @@ body.limitedwidth:has(.gradingform_sinopia) #page.drawers .main-inner {
 .gradingform_sinopia .sinopia-remark-wrap {
     position: sticky;
     left: 0.5rem;
-    max-width: min(48rem, 85vw);
+    max-width: 48rem;
+}
+
+@media (max-width: 56rem) {
+    .gradingform_sinopia .sinopia-remark-wrap {
+        max-width: 85vw;
+    }
 }
 
 .gradingform_sinopia .sinopia-remark-label,
@@ -312,6 +319,7 @@ body.sinopia-body-fullscreen#page-mod-assign-grader [data-region="grade-actions-
         border: 0;
     }
     .gradingform_sinopia .sinopia-toolbar {
+        /* stylelint-disable-next-line declaration-no-important -- hide on print regardless of state. */
         display: none !important;
     }
     .gradingform_sinopia .sinopia-criterion-head,

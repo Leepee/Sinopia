@@ -27,7 +27,6 @@ use gradingform_sinopia\local\rubric_data;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \gradingform_sinopia\local\file_format
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\gradingform_sinopia\local\file_format::class)]
 final class file_format_test extends \advanced_testcase {
     /**
      * A grid laid out like the marking rubric template spreadsheet, including its quirks.

@@ -26,7 +26,6 @@ use gradingform_sinopia\local\calculator;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \gradingform_sinopia\local\calculator
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\gradingform_sinopia\local\calculator::class)]
 final class calculator_test extends \basic_testcase {
     /**
      * Default marks are the middle of the band, rounded up.

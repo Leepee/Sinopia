@@ -32,7 +32,6 @@ require_once($CFG->dirroot . '/grade/grading/lib.php');
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \gradingform_sinopia\privacy\provider
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\gradingform_sinopia\privacy\provider::class)]
 final class privacy_provider_test extends \core_privacy\tests\provider_testcase {
     /**
      * Marks and comments are exported and deleted per instance.

@@ -292,7 +292,11 @@ class Editor {
         const key = target.dataset.key;
         if (target.dataset.band !== undefined && key) {
             const band = this.data.bands[Number(target.dataset.band)];
-            band[key] = target.type === 'number' ? (target.value === '' ? null : Number(target.value)) : target.value;
+            let value = target.value;
+            if (target.type === 'number') {
+                value = target.value === '' ? null : Number(target.value);
+            }
+            band[key] = value;
             if ((key === 'minmark' || key === 'maxmark') && band.minmark !== null && band.maxmark !== null) {
                 // Keep the default in the middle of the band unless the teacher has set it inside the range.
                 const input = this.root.querySelector(`[data-band="${target.dataset.band}"][data-key="defaultmark"]`);

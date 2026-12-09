@@ -26,7 +26,6 @@ use gradingform_sinopia\local\rubric_data;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \gradingform_sinopia\local\rubric_data
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\gradingform_sinopia\local\rubric_data::class)]
 final class rubric_data_test extends \advanced_testcase {
     /**
      * The built-in template is valid and has ten bands covering 0 to 100.
