@@ -1,0 +1,178 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template gradingform_sinopia/rubric
+
+    A Sinopia rubric in preview, marking, review or student view.
+
+    Fields marked as HTML (description, outcomes, descriptor, remarkhtml, feedbackhtml) are already escaped.
+
+    Example context (json):
+    {
+        "uniqid": "sinopia1", "editable": false, "readonly": true, "preview": true, "useweighting": true,
+        "showmarkcolumn": false, "showremarks": false, "colspan": 4,
+        "bands": [{"id": 1, "name": "6", "classification": "Merit", "summary": "Competent, good", "range": "60–69"}],
+        "criteria": [{"id": 1, "number": 1, "title": "Knowledge", "description": "Evidence of...", "hasdescription": true,
+            "outcomes": "MLO1", "weighttext": "100%",
+            "cells": [{"bandid": 1, "bandname": "6", "inputid": "x", "descriptor": "Competent attempt", "selected": false}]}]
+    }
+}}
+<div class="gradingform_sinopia{{#editable}} sinopia-editable{{/editable}}{{#student}} sinopia-student{{/student}}" id="{{uniqid}}"
+     data-region="sinopia-rubric" data-useweighting="{{#useweighting}}1{{/useweighting}}{{^useweighting}}0{{/useweighting}}">
+    <div class="sinopia-toolbar d-flex flex-wrap align-items-center justify-content-between mb-2">
+        <div class="sinopia-legend small text-muted">
+            {{#editable}}{{#str}} markinginstructions, gradingform_sinopia {{/str}}{{/editable}}
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm sinopia-fullscreen-toggle" data-action="sinopia-fullscreen"
+                aria-pressed="false" aria-controls="{{uniqid}}">
+            <span class="sinopia-when-normal">{{#pix}} e/fullscreen, core {{/pix}}{{#str}} fullscreen, gradingform_sinopia {{/str}}</span>
+            <span class="sinopia-when-full">{{#str}} exitfullscreen, gradingform_sinopia {{/str}}</span>
+        </button>
+    </div>
+    <div class="sinopia-scroll" tabindex="0" role="region" aria-label="{{#str}} rubric, gradingform_sinopia {{/str}}">
+        <table class="sinopia-table">
+            <caption class="sr-only visually-hidden">{{#str}} rubric, gradingform_sinopia {{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col" class="sinopia-criterion-head">{{#str}} criterion, gradingform_sinopia {{/str}}</th>
+                    {{#useweighting}}<th scope="col" class="sinopia-weight-head">{{#str}} weighting, gradingform_sinopia {{/str}}</th>{{/useweighting}}
+                    <th scope="col" class="sinopia-outcomes-head">{{#str}} outcomes, gradingform_sinopia {{/str}}</th>
+                    {{#bands}}
+                    <th scope="col" class="sinopia-band-head" data-bandid="{{id}}">
+                        <span class="sinopia-band-name">{{name}}</span>
+                        <span class="sinopia-band-range">{{range}}</span>
+                        {{#classification}}<span class="sinopia-band-class">{{classification}}</span>{{/classification}}
+                        {{#summary}}<span class="sinopia-band-summary">{{summary}}</span>{{/summary}}
+                    </th>
+                    {{/bands}}
+                    {{#showmarkcolumn}}<th scope="col" class="sinopia-mark-head">{{#str}} markoutof100, gradingform_sinopia {{/str}}</th>{{/showmarkcolumn}}
+                </tr>
+            </thead>
+            {{#criteria}}
+            <tbody class="sinopia-criterion" data-criterionid="{{id}}" data-weight="{{weight}}">
+                <tr>
+                    <th scope="row" class="sinopia-criterion-cell">
+                        <span class="sinopia-criterion-title">{{title}}</span>
+                        {{#hasdescription}}<span class="sinopia-criterion-desc">{{{description}}}</span>{{/hasdescription}}
+                    </th>
+                    {{#useweighting}}<td class="sinopia-weight">{{weighttext}}</td>{{/useweighting}}
+                    <td class="sinopia-outcomes">{{{outcomes}}}</td>
+                    {{#cells}}
+                    <td class="sinopia-cell{{#selected}} sinopia-selected{{/selected}}" data-bandid="{{bandid}}"
+                        data-min="{{minmark}}" data-max="{{maxmark}}" data-default="{{defaultmark}}">
+                        {{#editable}}
+                        <input type="radio" class="sinopia-band-radio" id="{{inputid}}" name="{{bandname}}" value="{{bandid}}"
+                            {{#selected}}checked{{/selected}}>
+                        <label for="{{inputid}}" class="sinopia-cell-label">
+                            <span class="sr-only visually-hidden">{{title}}: {{bandname}}. </span>{{{descriptor}}}
+                        </label>
+                        {{/editable}}
+                        {{^editable}}
+                        {{#selected}}<span class="sr-only visually-hidden">{{#str}} selected, gradingform_sinopia {{/str}}: </span>{{/selected}}
+                        {{{descriptor}}}
+                        {{/editable}}
+                    </td>
+                    {{/cells}}
+                    {{#showmarkcolumn}}
+                    <td class="sinopia-mark">
+                        {{#editable}}
+                        <label class="sr-only visually-hidden" for="{{markid}}">{{#str}} markfor, gradingform_sinopia, {{title}} {{/str}}</label>
+                        <input type="number" class="form-control sinopia-mark-input" id="{{markid}}" name="{{markname}}"
+                               value="{{markvalue}}" min="0" max="100" step="1" inputmode="numeric" required>
+                        {{/editable}}
+                        {{^editable}}
+                        <span class="sinopia-mark-text">{{marktext}}</span>
+                        {{#frozen}}<input type="hidden" name="{{markname}}" value="{{markvalue}}">{{/frozen}}
+                        {{/editable}}
+                    </td>
+                    {{/showmarkcolumn}}
+                </tr>
+                {{#showremarks}}
+                {{#editable}}
+                <tr class="sinopia-remark-row">
+                    <td colspan="{{colspan}}">
+                        <div class="sinopia-remark-wrap">
+                            <label for="{{remarkid}}" class="sinopia-remark-label">{{#str}} commentfor, gradingform_sinopia, {{title}} {{/str}}</label>
+                            <textarea class="form-control sinopia-remark" id="{{remarkid}}" name="{{remarkname}}" rows="2">{{remark}}</textarea>
+                        </div>
+                    </td>
+                </tr>
+                {{/editable}}
+                {{^editable}}
+                {{#hasremark}}
+                <tr class="sinopia-remark-row">
+                    <td colspan="{{colspan}}">
+                        <div class="sinopia-remark-wrap">
+                            <span class="sinopia-remark-label">{{#str}} commentfor, gradingform_sinopia, {{title}} {{/str}}</span>
+                            <div class="sinopia-remark-text">{{{remarkhtml}}}</div>
+                            {{#frozen}}<input type="hidden" name="{{remarkname}}" value="{{remark}}">{{/frozen}}
+                        </div>
+                    </td>
+                </tr>
+                {{/hasremark}}
+                {{/editable}}
+                {{/showremarks}}
+            </tbody>
+            {{/criteria}}
+        </table>
+    </div>
+    {{#showtotals}}
+    <div class="sinopia-totals d-flex flex-wrap align-items-end mt-3">
+        <div class="sinopia-total mr-4 me-4 mb-2">
+            <span class="sinopia-total-label">{{#str}} calculatedmark, gradingform_sinopia {{/str}}</span>
+            <span class="sinopia-total-value" data-region="sinopia-calculated">{{calculatedmark}}</span>
+        </div>
+        {{#enableoverride}}
+        {{#editable}}
+        <div class="sinopia-override mr-4 me-4 mb-2">
+            <label for="{{overrideid}}" class="sinopia-total-label">{{#str}} overridemark, gradingform_sinopia {{/str}}</label>
+            <input type="number" class="form-control sinopia-override-input" id="{{overrideid}}" name="{{overridename}}"
+                   value="{{overridevalue}}" min="0" max="100" step="1" inputmode="numeric"
+                   aria-describedby="{{overrideid}}-help">
+            <small id="{{overrideid}}-help" class="form-text text-muted">{{#str}} overridemark_help, gradingform_sinopia {{/str}}</small>
+        </div>
+        {{/editable}}
+        {{^editable}}
+        {{#hasoverride}}
+        <div class="sinopia-override mr-4 me-4 mb-2">
+            <span class="sinopia-total-label">{{#str}} overridemark, gradingform_sinopia {{/str}}</span>
+            <span class="sinopia-total-value">{{overridevalue}}</span>
+        </div>
+        {{/hasoverride}}
+        {{#frozen}}<input type="hidden" name="{{overridename}}" value="{{overridevalue}}">{{/frozen}}
+        {{/editable}}
+        {{/enableoverride}}
+        <div class="sinopia-final mb-2">
+            <span class="sinopia-total-label">{{#str}} finalmark, gradingform_sinopia {{/str}}</span>
+            <span class="sinopia-total-value sinopia-final-value" data-region="sinopia-final" aria-live="polite">{{finalmark}}</span>
+        </div>
+    </div>
+    {{/showtotals}}
+    {{#showfeedback}}
+    <div class="sinopia-feedback mt-3">
+        {{#editable}}
+        <label for="{{feedbackid}}" class="sinopia-total-label">{{#str}} overallfeedback, gradingform_sinopia {{/str}}</label>
+        <textarea class="form-control sinopia-feedback-input" id="{{feedbackid}}" name="{{feedbackname}}" rows="4">{{feedback}}</textarea>
+        {{/editable}}
+        {{^editable}}
+        <span class="sinopia-total-label">{{#str}} overallfeedback, gradingform_sinopia {{/str}}</span>
+        <div class="sinopia-feedback-text">{{{feedbackhtml}}}</div>
+        {{#frozen}}<input type="hidden" name="{{feedbackname}}" value="{{feedback}}">{{/frozen}}
+        {{/editable}}
+    </div>
+    {{/showfeedback}}
+</div>

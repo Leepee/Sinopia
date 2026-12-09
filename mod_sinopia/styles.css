@@ -1,0 +1,16 @@
+/* Assessment rubric activity. The rubric itself is styled by gradingform_sinopia. */
+.mod-sinopia-embed .mod-sinopia-details {
+    border: 1px solid #c8ccd0;
+    border-radius: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.mod-sinopia-embed .mod-sinopia-summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.mod-sinopia-embed .mod-sinopia-body {
+    margin-top: 0.75rem;
+}

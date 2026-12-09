@@ -1,0 +1,330 @@
+/* Sinopia rubric. Class names are prefixed so they do not leak into themes. */
+
+/* Full-width pages (editor, preview, Assessment rubric activity). */
+body.gradingform-sinopia-fullwidth #page.drawers .main-inner,
+body.gradingform-sinopia-fullwidth.limitedwidth #page.drawers .main-inner,
+body.gradingform-sinopia-fullwidth .header-maxwidth,
+body.gradingform-sinopia-fullwidth .secondary-navigation .navigation .nav-tabs,
+body.gradingform-sinopia-fullwidth #page.drawers .footer-popover,
+body.limitedwidth:has(.gradingform_sinopia) #page.drawers .main-inner {
+    /* stylelint-disable-next-line declaration-no-important -- must beat theme width limits. */
+    max-width: none !important;
+}
+
+@media (min-width: 768px) {
+    body.gradingform-sinopia-fullwidth #page.drawers {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}
+
+.gradingform_sinopia {
+    --sinopia-border: #c8ccd0;
+    --sinopia-head-bg: #f1f3f5;
+    --sinopia-selected-bg: #e6f0fa;
+    --sinopia-selected-border: #0f6cbf;
+    --sinopia-criterion-width: 16rem;
+    --sinopia-cell-min: 11rem;
+    position: relative;
+    max-width: 100%;
+}
+
+.gradingform_sinopia .sinopia-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+    border: 1px solid var(--sinopia-border);
+    border-radius: 0.25rem;
+}
+
+.gradingform_sinopia .sinopia-scroll:focus {
+    outline: 2px solid var(--sinopia-selected-border);
+    outline-offset: 2px;
+}
+
+.gradingform_sinopia .sinopia-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.35;
+}
+
+.gradingform_sinopia .sinopia-table th,
+.gradingform_sinopia .sinopia-table td {
+    border-right: 1px solid var(--sinopia-border);
+    border-bottom: 1px solid var(--sinopia-border);
+    padding: 0.5rem;
+    vertical-align: top;
+    text-align: left;
+    background-color: #fff;
+}
+
+.gradingform_sinopia .sinopia-table thead th {
+    background-color: var(--sinopia-head-bg);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+/* The criterion column stays visible while scrolling sideways. */
+.gradingform_sinopia .sinopia-criterion-head,
+.gradingform_sinopia .sinopia-criterion-cell {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: var(--sinopia-criterion-width);
+    max-width: 24rem;
+    box-shadow: 2px 0 0 var(--sinopia-border);
+}
+
+.gradingform_sinopia .sinopia-table thead .sinopia-criterion-head {
+    z-index: 3;
+}
+
+.gradingform_sinopia .sinopia-criterion-title {
+    display: block;
+    font-weight: bold;
+}
+
+.gradingform_sinopia .sinopia-criterion-desc {
+    display: block;
+    font-weight: normal;
+    margin-top: 0.25rem;
+    color: #495057;
+}
+
+.gradingform_sinopia .sinopia-weight,
+.gradingform_sinopia .sinopia-weight-head {
+    min-width: 5.5rem;
+    white-space: nowrap;
+}
+
+.gradingform_sinopia .sinopia-outcomes,
+.gradingform_sinopia .sinopia-outcomes-head {
+    min-width: 7rem;
+}
+
+.gradingform_sinopia .sinopia-band-head,
+.gradingform_sinopia .sinopia-cell {
+    min-width: var(--sinopia-cell-min);
+}
+
+.gradingform_sinopia .sinopia-band-head > span {
+    display: block;
+    text-align: center;
+}
+
+.gradingform_sinopia .sinopia-band-name {
+    font-size: 1.1em;
+}
+
+.gradingform_sinopia .sinopia-band-range,
+.gradingform_sinopia .sinopia-band-class {
+    font-weight: normal;
+}
+
+.gradingform_sinopia .sinopia-band-summary {
+    font-weight: normal;
+    font-style: italic;
+    margin-top: 0.25rem;
+}
+
+.gradingform_sinopia .sinopia-mark,
+.gradingform_sinopia .sinopia-mark-head {
+    min-width: 6.5rem;
+    text-align: center;
+}
+
+.gradingform_sinopia .sinopia-mark-input {
+    width: 5.5rem;
+}
+
+.gradingform_sinopia .sinopia-mark-text {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Selected band. A thick inset border as well as colour, so it does not rely on colour alone. */
+.gradingform_sinopia .sinopia-cell.sinopia-selected {
+    background-color: var(--sinopia-selected-bg);
+    box-shadow: inset 0 0 0 3px var(--sinopia-selected-border);
+}
+
+.gradingform_sinopia.sinopia-editable .sinopia-cell {
+    cursor: pointer;
+    position: relative;
+}
+
+.gradingform_sinopia.sinopia-editable .sinopia-cell:hover {
+    background-color: #f5f9fd;
+}
+
+.gradingform_sinopia .sinopia-band-radio {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.gradingform_sinopia .sinopia-cell-label {
+    display: block;
+    margin: 0;
+    cursor: pointer;
+    min-height: 100%;
+}
+
+.gradingform_sinopia .sinopia-cell:focus-within {
+    outline: 3px solid #ffbf47;
+    outline-offset: -3px;
+}
+
+.gradingform_sinopia .sinopia-remark-row td {
+    background-color: #fafbfc;
+}
+
+/* Keep comments in view while the table scrolls sideways. */
+.gradingform_sinopia .sinopia-remark-wrap {
+    position: sticky;
+    left: 0.5rem;
+    max-width: 48rem;
+}
+
+@media (max-width: 56rem) {
+    .gradingform_sinopia .sinopia-remark-wrap {
+        max-width: 85vw;
+    }
+}
+
+.gradingform_sinopia .sinopia-remark-label,
+.gradingform_sinopia .sinopia-total-label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+}
+
+.gradingform_sinopia .sinopia-total-value {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.gradingform_sinopia .sinopia-override-input {
+    width: 6.5rem;
+}
+
+.gradingform_sinopia .sinopia-feedback-text,
+.gradingform_sinopia .sinopia-remark-text {
+    white-space: normal;
+}
+
+/* Full screen mode. */
+.gradingform_sinopia .sinopia-when-full {
+    display: none;
+}
+
+.gradingform_sinopia.sinopia-is-fullscreen .sinopia-when-full {
+    display: inline;
+}
+
+.gradingform_sinopia.sinopia-is-fullscreen .sinopia-when-normal {
+    display: none;
+}
+
+.gradingform_sinopia.sinopia-is-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    background: #fff;
+    padding: 1rem;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.gradingform_sinopia.sinopia-is-fullscreen .sinopia-scroll {
+    flex: 1 1 auto;
+    overflow: auto;
+}
+
+body.sinopia-body-fullscreen {
+    overflow: hidden;
+}
+
+/* In the assignment grader, keep the save buttons visible below a full screen rubric. */
+#page-mod-assign-grader .gradingform_sinopia.sinopia-is-fullscreen {
+    bottom: 61px;
+}
+
+body.sinopia-body-fullscreen#page-mod-assign-grader [data-region="grade-actions-panel"] {
+    z-index: 1061;
+    background-color: #fff;
+}
+
+/* Editor. */
+.gradingform_sinopia.sinopia-editor .sinopia-band-edit {
+    min-width: 13rem;
+}
+
+.gradingform_sinopia.sinopia-editor .sinopia-band-edit .sinopia-field {
+    margin-bottom: 0.25rem;
+    text-align: left;
+}
+
+.gradingform_sinopia.sinopia-editor .sinopia-range-fields .sinopia-field {
+    flex: 1 1 0;
+    margin-right: 0.25rem;
+}
+
+.gradingform_sinopia.sinopia-editor .sinopia-cell textarea {
+    min-height: 7rem;
+}
+
+.gradingform_sinopia.sinopia-editor .sinopia-title-input {
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.gradingform_sinopia.sinopia-editor .sinopia-actions,
+.gradingform_sinopia.sinopia-editor .sinopia-actions-head {
+    min-width: 6rem;
+}
+
+.gradingform_sinopia.sinopia-editor .sinopia-weight {
+    min-width: 8rem;
+}
+
+.gradingform_sinopia.sinopia-editor .sinopia-weight .input-group {
+    flex-wrap: nowrap;
+}
+
+.gradingform_sinopia.sinopia-editor .sinopia-weight .form-control {
+    min-width: 4rem;
+}
+
+/* The editor's form element should use the full width of the form. */
+.gradingform_sinopia_editform #fitem_id_sinopiaeditor > .col-md-3 {
+    display: none;
+}
+
+.gradingform_sinopia_editform #fitem_id_sinopiaeditor > .col-md-9 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+@media print {
+    .gradingform_sinopia .sinopia-scroll {
+        overflow: visible;
+        border: 0;
+    }
+    .gradingform_sinopia .sinopia-toolbar {
+        /* stylelint-disable-next-line declaration-no-important -- hide on print regardless of state. */
+        display: none !important;
+    }
+    .gradingform_sinopia .sinopia-criterion-head,
+    .gradingform_sinopia .sinopia-criterion-cell,
+    .gradingform_sinopia .sinopia-table thead th {
+        position: static;
+    }
+}
