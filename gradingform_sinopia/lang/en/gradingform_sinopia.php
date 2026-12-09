@@ -130,6 +130,7 @@ $string['privacy:metadata:inst:calculatedmark'] = 'The mark calculated from the 
 $string['privacy:metadata:inst:instanceid'] = 'The grading instance.';
 $string['privacy:metadata:inst:overridemark'] = 'The mark entered by the marker in place of the calculated mark.';
 $string['regradewarning'] = 'Some students have already been marked with this rubric. Changing bands\' ranges, criteria or weightings will flag their grades for review. Changing only wording does not.';
+$string['resizepanels'] = 'Resize the grading panel. Drag, or use the arrow keys; double-click or press Enter for half and half.';
 $string['rubric'] = 'Rubric';
 $string['rubricfile'] = 'Rubric file';
 $string['rubricsaved'] = 'Rubric saved.';

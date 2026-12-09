@@ -45,6 +45,10 @@ class gradingform_sinopia_renderer extends plugin_renderer_base {
         $context = $this->rubric_context($data, $mode, $name, $value);
         if ($mode == gradingform_sinopia_controller::DISPLAY_EVAL) {
             $this->page->requires->js_call_amd('gradingform_sinopia/marking', 'init', ['#' . $context['uniqid']]);
+            // Only acts inside the assignment grader.
+            $this->page->requires->js_call_amd('gradingform_sinopia/graderpanel', 'init', [
+                get_string('resizepanels', 'gradingform_sinopia'),
+            ]);
         }
         $this->page->requires->js_call_amd('gradingform_sinopia/fullscreen', 'init', ['#' . $context['uniqid']]);
         return $this->render_from_template('gradingform_sinopia/rubric', $context);

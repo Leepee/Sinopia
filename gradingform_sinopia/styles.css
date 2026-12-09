@@ -340,12 +340,64 @@ body.sinopia-body-fullscreen#page-mod-assign-grader [data-region="grade-actions-
 @media (min-width: 768px) {
     body.path-mod-assign:has([data-region="grade-panel"] .gradingform_sinopia):not(:has([data-region="resizer"]))
     [data-region="review-panel"]:not(.collapsed):not(.grade-panel-collapsed) {
-        right: 50%;
+        right: calc(100% - var(--sinopia-grader-split, 50%));
     }
 
     body.path-mod-assign:has([data-region="grade-panel"] .gradingform_sinopia):not(:has([data-region="resizer"]))
     [data-region="review-panel"]:not(.collapsed) + [data-region="grade-panel"]:not(.collapsed):not(.fullwidth) {
-        left: 50%;
-        width: 50%;
+        left: var(--sinopia-grader-split, 50%);
+        width: calc(100% - var(--sinopia-grader-split, 50%));
     }
+
+    /* Divider added by the graderpanel module. */
+    body.path-mod-assign .sinopia-grader-resizer {
+        position: absolute;
+        top: 85px;
+        bottom: 60px;
+        left: calc(var(--sinopia-grader-split, 50%) - 3px);
+        width: 6px;
+        z-index: 1000;
+        cursor: ew-resize;
+        touch-action: none;
+        background-color: #8f959e;
+    }
+
+    body.path-mod-assign .sinopia-grader-resizer:hover,
+    body.path-mod-assign .sinopia-grader-resizer:focus {
+        background-color: #0f6cbf;
+    }
+
+    body.path-mod-assign .sinopia-grader-resizer:focus {
+        outline: 3px solid #ffbf47;
+        outline-offset: 0;
+    }
+}
+
+/* The divider only makes sense while both panels are showing. */
+body.path-mod-assign [data-region="review-panel"].collapsed ~ .sinopia-grader-resizer,
+body.path-mod-assign [data-region="review-panel"].grade-panel-collapsed ~ .sinopia-grader-resizer,
+body.path-mod-assign [data-region="grade-panel"].collapsed ~ .sinopia-grader-resizer,
+body.path-mod-assign [data-region="grade-panel"].fullwidth ~ .sinopia-grader-resizer {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    body.path-mod-assign .sinopia-grader-resizer {
+        display: none;
+    }
+}
+
+/* While dragging: follow the pointer at once, and keep the submission frame from taking the pointer. */
+body.sinopia-grader-resizing [data-region="review-panel"],
+body.sinopia-grader-resizing [data-region="grade-panel"] {
+    transition: none;
+}
+
+body.sinopia-grader-resizing iframe {
+    pointer-events: none;
+}
+
+body.sinopia-grader-resizing {
+    cursor: ew-resize;
+    user-select: none;
 }
