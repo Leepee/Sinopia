@@ -1,2 +1,2 @@
 # Sinopia
-A Rubric plugin for Moodle that emphasizes good rebric design. 
+A Rubric plugin for Moodle that emphasises good rubric design. 
