@@ -1,0 +1,43 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_sinopia/embed
+
+    An Assessment rubric shown on the course page. The rubric loads when the reader opens it.
+
+    Example context (json):
+    {
+        "cmid": 12,
+        "name": "Essay rubric",
+        "url": "https://example.com/mod/sinopia/view.php?id=12",
+        "intro": "<p>Read this before you start.</p>"
+    }
+}}
+<div class="mod-sinopia-embed">
+    {{#intro}}<div class="mod-sinopia-intro">{{{intro}}}</div>{{/intro}}
+    <details class="mod-sinopia-details" data-sinopia-cmid="{{cmid}}">
+        <summary class="mod-sinopia-summary">
+            <span class="mod-sinopia-summary-text">{{#str}} showrubric, mod_sinopia, {{name}} {{/str}}</span>
+        </summary>
+        <div class="mod-sinopia-body">
+            <div data-region="mod-sinopia-content" aria-live="polite">
+                <span class="mod-sinopia-loading">{{#str}} loading, mod_sinopia {{/str}}</span>
+            </div>
+            <a class="mod-sinopia-openpage d-inline-block mt-2" href="{{url}}">{{#str}} openfullpage, mod_sinopia {{/str}}</a>
+        </div>
+    </details>
+</div>
