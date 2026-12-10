@@ -1,4 +1,12 @@
 /* Assessment rubric activity. The rubric itself is styled by gradingform_sinopia. */
+
+/* The course page puts activity content in a flex row; let the rubric scroll inside it instead of widening the page. */
+.mod-sinopia-embed {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
 .mod-sinopia-embed .mod-sinopia-details {
     border: 1px solid #c8ccd0;
     border-radius: 0.25rem;

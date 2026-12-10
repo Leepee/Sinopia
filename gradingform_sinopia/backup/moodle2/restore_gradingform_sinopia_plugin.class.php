@@ -118,7 +118,7 @@ class restore_gradingform_sinopia_plugin extends restore_gradingform_plugin {
     }
 
     /**
-     * Restores the overall feedback of an instance.
+     * Restores the calculated and override marks of an instance.
      *
      * @param array $data
      */
@@ -126,6 +126,8 @@ class restore_gradingform_sinopia_plugin extends restore_gradingform_plugin {
         global $DB;
         $data = (object) $data;
         $data->instanceid = $this->get_new_parentid('grading_instance');
+        // Backups from 0.1.x also hold overall feedback, which is no longer kept.
+        unset($data->feedback, $data->feedbackformat);
         if ($data->instanceid) {
             $DB->insert_record('gradingform_sinopia_inst', $data);
         }

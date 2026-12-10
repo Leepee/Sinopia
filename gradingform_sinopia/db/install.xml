@@ -72,12 +72,10 @@
         <INDEX NAME="instancecriterion" UNIQUE="true" FIELDS="instanceid, criterionid"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="gradingform_sinopia_inst" COMMENT="Overall feedback and mark override for a grading instance">
+    <TABLE NAME="gradingform_sinopia_inst" COMMENT="Calculated mark and mark override for a grading instance">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="instanceid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
-        <FIELD NAME="feedback" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Overall marker comment"/>
-        <FIELD NAME="feedbackformat" TYPE="int" LENGTH="2" NOTNULL="false" SEQUENCE="false"/>
         <FIELD NAME="calculatedmark" TYPE="number" LENGTH="10" NOTNULL="false" SEQUENCE="false" DECIMALS="5" COMMENT="Mark out of 100 calculated from the criteria"/>
         <FIELD NAME="overridemark" TYPE="number" LENGTH="10" NOTNULL="false" SEQUENCE="false" DECIMALS="5" COMMENT="Mark out of 100 entered by the marker, replacing the calculated mark"/>
       </FIELDS>

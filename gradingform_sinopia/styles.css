@@ -214,7 +214,6 @@ body.limitedwidth:has(.gradingform_sinopia) #page.drawers .main-inner {
     width: 6.5rem;
 }
 
-.gradingform_sinopia .sinopia-feedback-text,
 .gradingform_sinopia .sinopia-remark-text {
     white-space: normal;
 }
@@ -327,4 +326,86 @@ body.sinopia-body-fullscreen#page-mod-assign-grader [data-region="grade-actions-
     .gradingform_sinopia .sinopia-table thead th {
         position: static;
     }
+}
+
+/*
+ * Assignment grader: give a Sinopia rubric half the screen instead of 30%.
+ * Moodle 5.0+ uses a variable that markers can still change by dragging the divider.
+ */
+:root:has(body.path-mod-assign [data-region="grade-panel"] .gradingform_sinopia) {
+    --mod-assign-panel-split: 50%;
+}
+
+/* Moodle 4.4 and 4.5 have no divider, so set the panel positions directly. */
+@media (min-width: 768px) {
+    body.path-mod-assign:has([data-region="grade-panel"] .gradingform_sinopia):not(:has([data-region="resizer"]))
+    [data-region="review-panel"]:not(.collapsed):not(.grade-panel-collapsed) {
+        right: calc(100% - var(--sinopia-grader-split, 50%));
+    }
+
+    body.path-mod-assign:has([data-region="grade-panel"] .gradingform_sinopia):not(:has([data-region="resizer"]))
+    [data-region="review-panel"]:not(.collapsed) + [data-region="grade-panel"]:not(.collapsed):not(.fullwidth) {
+        left: var(--sinopia-grader-split, 50%);
+        width: calc(100% - var(--sinopia-grader-split, 50%));
+    }
+
+    /* Divider added by the graderpanel module. */
+    body.path-mod-assign .sinopia-grader-resizer {
+        position: absolute;
+        top: 85px;
+        bottom: 60px;
+        left: calc(var(--sinopia-grader-split, 50%) - 3px);
+        width: 6px;
+        z-index: 1000;
+        cursor: ew-resize;
+        touch-action: none;
+        background-color: #8f959e;
+    }
+
+    body.path-mod-assign .sinopia-grader-resizer:hover,
+    body.path-mod-assign .sinopia-grader-resizer:focus {
+        background-color: #0f6cbf;
+    }
+
+    body.path-mod-assign .sinopia-grader-resizer:focus {
+        outline: 3px solid #ffbf47;
+        outline-offset: 0;
+    }
+}
+
+/* The divider only makes sense while both panels are showing. */
+body.path-mod-assign [data-region="review-panel"].collapsed ~ .sinopia-grader-resizer,
+body.path-mod-assign [data-region="review-panel"].grade-panel-collapsed ~ .sinopia-grader-resizer,
+body.path-mod-assign [data-region="grade-panel"].collapsed ~ .sinopia-grader-resizer,
+body.path-mod-assign [data-region="grade-panel"].fullwidth ~ .sinopia-grader-resizer {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    body.path-mod-assign .sinopia-grader-resizer {
+        display: none;
+    }
+}
+
+/* While dragging: follow the pointer at once, and keep the submission frame from taking the pointer. */
+body.sinopia-grader-resizing [data-region="review-panel"],
+body.sinopia-grader-resizing [data-region="grade-panel"] {
+    transition: none;
+}
+
+body.sinopia-grader-resizing iframe {
+    pointer-events: none;
+}
+
+body.sinopia-grader-resizing {
+    cursor: ew-resize;
+    user-select: none;
+}
+
+/*
+ * The assignment grader adds "pop out" buttons to grading fields. Moodle 4.4.0-4.4.1 add one next to every label,
+ * which puts a button in every cell of the rubric. Sinopia has its own Full screen button, so hide them all.
+ */
+.fitem:has(.gradingform_sinopia) [data-region="popout-button"] {
+    display: none;
 }

@@ -45,7 +45,6 @@ class provider implements \core_grading\privacy\gradingform_provider_v2, \core_p
         ], 'privacy:metadata:fill');
         $collection->add_database_table('gradingform_sinopia_inst', [
             'instanceid' => 'privacy:metadata:inst:instanceid',
-            'feedback' => 'privacy:metadata:inst:feedback',
             'calculatedmark' => 'privacy:metadata:inst:calculatedmark',
             'overridemark' => 'privacy:metadata:inst:overridemark',
         ], 'privacy:metadata:inst');
@@ -74,13 +73,12 @@ class provider implements \core_grading\privacy\gradingform_provider_v2, \core_p
         $overall = $DB->get_record(
             'gradingform_sinopia_inst',
             ['instanceid' => $instanceid],
-            'feedback, calculatedmark, overridemark'
+            'calculatedmark, overridemark'
         );
         if ($criteria || $overall) {
             $subcontext = array_merge($subcontext, [get_string('rubric', 'gradingform_sinopia'), $instanceid]);
             writer::with_context($context)->export_data($subcontext, (object) [
                 'criteria' => $criteria,
-                'overallfeedback' => $overall ? $overall->feedback : null,
                 'calculatedmark' => $overall ? $overall->calculatedmark : null,
                 'overridemark' => $overall ? $overall->overridemark : null,
             ]);
