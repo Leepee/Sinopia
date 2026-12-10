@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_sinopia';
-$plugin->version   = 2026120904;
+$plugin->version   = 2026120905;
 $plugin->requires  = 2024042200; // Moodle 4.4.
 $plugin->supported = [404, 503];
 $plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '0.1.4';
+$plugin->release   = '0.1.5';
 $plugin->dependencies = [
-    'gradingform_sinopia' => 2026120904,
+    'gradingform_sinopia' => 2026120905,
 ];

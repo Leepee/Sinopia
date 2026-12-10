@@ -401,3 +401,11 @@ body.sinopia-grader-resizing {
     cursor: ew-resize;
     user-select: none;
 }
+
+/*
+ * The assignment grader adds "pop out" buttons to grading fields. Moodle 4.4.0-4.4.1 add one next to every label,
+ * which puts a button in every cell of the rubric. Sinopia has its own Full screen button, so hide them all.
+ */
+.fitem:has(.gradingform_sinopia) [data-region="popout-button"] {
+    display: none;
+}
